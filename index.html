@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Full Calculator</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 250px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Keeps padding inside the width */
+        }
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 22%; /* Makes them sit side-by-side nicely */
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Full Calculator</h2>
+        <input type="number" id="num1" placeholder="First Number">
+        <input type="number" id="num2" placeholder="Second Number">
+        
+        <div class="button-row">
+            <button onclick="calculate('+')">+</button>
+            <button onclick="calculate('-')">-</button>
+            <button onclick="calculate('*')">×</button>
+            <button onclick="calculate('/')">÷</button>
+        </div>
+        
+        <h3 id="result">Result: </h3>
+    </div>
+
+    <script>
+        // The function now expects a piece of data called 'operator'
+        function calculate(operator) {
+            let number1 = parseFloat(document.getElementById("num1").value);
+            let number2 = parseFloat(document.getElementById("num2").value);
+            let result = 0;
+
+            // Check if the user forgot to enter numbers
+            if (isNaN(number1) || isNaN(number2)) {
+                document.getElementById("result").innerText = "Please enter numbers!";
+                return; 
+            }
+
+            // Decide what math to do based on the button clicked
+            if (operator === '+') {
+                result = number1 + number2;
+            } else if (operator === '-') {
+                result = number1 - number2;
+            } else if (operator === '*') {
+                result = number1 * number2;
+            } else if (operator === '/') {
+                // Important security/error check: Prevent dividing by zero!
+                if (number2 === 0) {
+                    document.getElementById("result").innerText = "Cannot divide by zero!";
+                    return; 
+                }
+                result = number1 / number2;
+            }
+
+            document.getElementById("result").innerText = "Result: " + result;
+        }
+    </script>
+
+</body>
+</html>
